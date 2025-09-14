@@ -11,8 +11,4 @@ public class Jedi {
     private int id;
     private String name;
     private int totalMissions;
-
-    public double getLucky() {
-        return 0;
-    }
 }

@@ -18,8 +18,4 @@ public class Master extends Jedi{
         this.speciality = speciality;
         padawans = new HashSet<>();
     }
-
-    public double getLucky() {
-        return getTotalMissions()*speciality.length();
-    }
 }
