@@ -9,6 +9,16 @@ import java.util.Set;
 
 public class MasterInMemoryRepository implements JediRepository<Master> {
     private List<Master> masters = new LinkedList<>();
+    private static MasterInMemoryRepository instance;
+
+    private MasterInMemoryRepository() {}
+
+    public static MasterInMemoryRepository getInstance() {
+        if(MasterInMemoryRepository.instance == null) {
+            MasterInMemoryRepository.instance = new MasterInMemoryRepository();
+        }
+        return MasterInMemoryRepository.instance;
+    }
 
     @Override
     public List<Master> findAll() {

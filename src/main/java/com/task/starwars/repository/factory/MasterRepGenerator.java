@@ -7,6 +7,6 @@ public class MasterRepGenerator extends JediRepoCharGenerator {
 
     @Override
     public JediRepository generateJediRepository() {
-        return new MasterInMemoryRepository();
+        return MasterInMemoryRepository.getInstance();
     }
 }

@@ -30,7 +30,7 @@ public class MasterService {
         );
     }
 
-    private Master convertToMaster(MasterDto masterDto) {
+    public Master convertToMaster(MasterDto masterDto) {
         return new Master(
                 masterDto.id(),
                 masterDto.name(),
