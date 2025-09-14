@@ -1,32 +1,47 @@
 package com.task.starwars.repository;
 
 import com.task.starwars.entity.Jedi;
+import com.task.starwars.entity.Master;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
-public class MasterInMemoryRepository implements JediRepository {
+public class MasterInMemoryRepository implements JediRepository<Master> {
+    private List<Master> masters = new LinkedList<>();
+
     @Override
-    public List findAll() {
-        return List.of();
+    public List<Master> findAll() {
+        return new ArrayList<>(this.masters);
     }
 
     @Override
-    public Jedi findById(int id) {
-        return null;
+    public Master findById(int id) {
+        ArrayList<Master> mastersList = new ArrayList<>(masters);
+        return mastersList
+                .stream()
+                .filter(master -> master.getId() == id)
+                .findAny()
+                .orElse(null);
     }
 
     @Override
-    public Jedi save(Jedi jedi) {
-        return null;
+    public Master save(Master master) {
+        return this.masters.add(master)? master : null;
     }
 
     @Override
-    public Jedi replace(int id, Jedi jedi) {
-        return null;
+    public Master replace(int id, Master master) {
+        Master m = this.findById(id);
+        int indexFound = this.masters.indexOf(m);
+        this.masters.set(indexFound, master);
+        return indexFound > -1 ? master: null;
     }
 
     @Override
-    public Jedi delete(int id) {
-        return null;
+    public Master delete(int id) {
+        Master m = this.findById(id);
+        int indexFound = this.masters.indexOf(m);
+        return this.masters.remove(indexFound);
     }
 }
