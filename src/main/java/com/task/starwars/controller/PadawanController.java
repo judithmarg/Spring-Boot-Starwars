@@ -32,7 +32,7 @@ public class PadawanController {
     }
 
     @PutMapping("/{id}")
-    public PadawanDto updatePadawanEntirely(@PathVariable int id, @RequestBody PadawanDto padawan) {
+    public PadawanDto updatePadawanEntirely(@PathVariable int id, @RequestBody PadawanUpdateDto padawan) {
         return this.padawanService.updatePadawanEntirely(id, padawan);
     }
 

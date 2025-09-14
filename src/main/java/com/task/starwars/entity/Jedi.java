@@ -1,7 +1,6 @@
 package com.task.starwars.entity;
 
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,4 +11,8 @@ public class Jedi {
     private int id;
     private String name;
     private int totalMissions;
+
+    public double getLucky() {
+        return 0;
+    }
 }

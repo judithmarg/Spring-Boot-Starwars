@@ -52,8 +52,15 @@ public class PadawanService {
         return convertToDto(p);
     }
 
-    public PadawanDto updatePadawanEntirely(int id, PadawanDto updatedPadawan) {
-        return convertToDto(this.repository.replace(id, convertToPadawan(updatedPadawan)));
+    public PadawanDto updatePadawanEntirely(int id, PadawanUpdateDto updatedPadawan) {
+        PadawanDto padawanFound = getPadawanById(id);
+        Padawan padawan = new Padawan(
+                padawanFound.id(),
+                updatedPadawan.name(),
+                updatedPadawan.totalMissions(),
+                updatedPadawan.rank()
+        );
+        return convertToDto(this.repository.replace(id, padawan));
     }
 
     public PadawanDto updatePadawanPartially(int id, PadawanUpdateDto updatedPadawan) {

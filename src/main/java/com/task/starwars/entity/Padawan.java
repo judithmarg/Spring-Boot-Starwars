@@ -14,4 +14,8 @@ public class Padawan extends Jedi{
         this.rank = rank;
         this.jediMaster = -1;
     }
+
+    public double getLucky() {
+        return getTotalMissions()*rank.length();
+    }
 }
