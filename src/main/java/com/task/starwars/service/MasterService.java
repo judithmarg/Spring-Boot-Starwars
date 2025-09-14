@@ -4,6 +4,9 @@ import com.task.starwars.dto.MasterDto;
 import com.task.starwars.dto.MasterUpdateDto;
 import com.task.starwars.dto.PadawanDto;
 import com.task.starwars.entity.Master;
+import com.task.starwars.exception.CharacterNotFoundException;
+import com.task.starwars.exception.CharacterRepeatedException;
+import com.task.starwars.exception.DtoBadRequestException;
 import com.task.starwars.repository.MasterInMemoryRepository;
 import com.task.starwars.repository.factory.JediRepoCharGenerator;
 import com.task.starwars.repository.factory.MasterRepGenerator;
@@ -52,16 +55,20 @@ public class MasterService {
     }
 
     public MasterDto getMasterById(int id) {
-        return convertToDto(this.repository.findById(id));
+        var masterFound = this.repository.findById(id);
+        if(masterFound == null) { throw new CharacterNotFoundException(id, "Master");}
+        return convertToDto(masterFound);
     }
 
     public MasterDto createMaster(MasterDto newMaster) {
-        Master p = this.repository.save(convertToMaster(newMaster));
-        return convertToDto(p);
+        var masterFound = this.repository.findById(newMaster.id());
+        if(masterFound != null) { throw new CharacterRepeatedException(newMaster.id(), "Master");}
+        return convertToDto(this.repository.save(convertToMaster(newMaster)));
     }
 
     public MasterDto updateMasterEntirely(int id, MasterUpdateDto updatedMaster) {
-        MasterDto masterFound = getMasterById(id);
+        var masterFound = getMasterById(id);
+        if(masterFound == null) { throw new CharacterNotFoundException(id, "Master");}
         Master master = new Master(
                 masterFound.id(),
                 updatedMaster.name(),
@@ -72,8 +79,12 @@ public class MasterService {
     }
 
     public MasterDto updateMasterPartially(int id, MasterUpdateDto updatedMaster) {
-        MasterDto masterFound = getMasterById(id);
+        var masterFound = getMasterById(id);
+        if (masterFound == null) { throw new CharacterNotFoundException(id, "Master");}
         Master masterToUpdate = convertToMaster(masterFound);
+        if(updatedMaster.name() == null && updatedMaster.totalMissions() == null && updatedMaster.speciality() == null) {
+            throw new DtoBadRequestException("Los campos no estan bien definidos");
+        }
         HashMap<Runnable, Object> valuesMaster = new HashMap<>();
         valuesMaster.put(()-> masterToUpdate.setName(updatedMaster.name()), updatedMaster.name());
         valuesMaster.put(()-> masterToUpdate.setTotalMissions(updatedMaster.totalMissions()),
@@ -89,10 +100,14 @@ public class MasterService {
     }
 
     public MasterDto deleteMaster(int id) {
-        return convertToDto(this.repository.delete(id));
+        var masterRemoved = this.repository.delete(id);
+        if (masterRemoved == null) {throw new CharacterNotFoundException(id, "Master");}
+        return convertToDto(masterRemoved);
     }
 
     public void assignPadawan(int id, int padawanId) {
+        var masterFound = getMasterById(id);
+        if (masterFound == null) { throw new CharacterNotFoundException(id, "Master");}
         this.repository.assign(id, padawanId);
         PadawanService padawanService= PadawanService.getInstance();
         padawanService.assignMaster(padawanId, id);

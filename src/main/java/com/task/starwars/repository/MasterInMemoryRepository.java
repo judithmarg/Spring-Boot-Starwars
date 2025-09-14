@@ -66,7 +66,7 @@ public class MasterInMemoryRepository implements JediRepository<Master> {
     public Master delete(int id) {
         Master m = this.findById(id);
         int indexFound = this.masters.indexOf(m);
-        return this.masters.remove(indexFound);
+        return indexFound > -1? this.masters.remove(indexFound): null;
     }
 
     @Override

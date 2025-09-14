@@ -62,7 +62,7 @@ public class PadawanInMemoryRepository implements JediRepository<Padawan>{
     public Padawan delete(int id) {
         Padawan p = findById(id);
         int indexFound = this.padawans.indexOf(p);
-        return this.padawans.remove(indexFound);
+        return indexFound > -1? this.padawans.remove(indexFound): null;
     }
 
     @Override

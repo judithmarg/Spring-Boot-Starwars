@@ -4,6 +4,7 @@ import com.task.starwars.dto.MasterDto;
 import com.task.starwars.dto.MasterUpdateDto;
 import com.task.starwars.dto.PadawanDto;
 import com.task.starwars.service.MasterService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,48 +20,48 @@ public class MasterController {
     }
 
     @GetMapping
-    public List<MasterDto> getAllMasters() {
-        return this.masterService.getAllMasters();
+    public ResponseEntity<List<MasterDto>> getAllMasters() {
+        return ResponseEntity.ok(this.masterService.getAllMasters());
     }
 
     @GetMapping("/{id}")
-    public MasterDto getMasterById(@PathVariable int id) {
-        return this.masterService.getMasterById(id);
+    public ResponseEntity<MasterDto> getMasterById(@PathVariable int id) {
+        return ResponseEntity.ok(this.masterService.getMasterById(id));
     }
 
     @PostMapping
-    public MasterDto createMaster(@RequestBody MasterDto Master) {
-        return this.masterService.createMaster(Master);
+    public ResponseEntity<MasterDto> createMaster(@RequestBody MasterDto Master) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(this.masterService.createMaster(Master));
     }
 
     @PutMapping("/{id}")
-    public MasterDto updateMasterEntirely(@PathVariable int id, @RequestBody MasterUpdateDto dto) {
-        return this.masterService.updateMasterEntirely(id, dto);
+    public ResponseEntity<MasterDto> updateMasterEntirely(@PathVariable int id, @RequestBody MasterUpdateDto dto) {
+        return ResponseEntity.ok(this.masterService.updateMasterEntirely(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public MasterDto updateMasterPartially(@PathVariable int id, @RequestBody MasterUpdateDto dto) {
-        return this.masterService.updateMasterPartially(id, dto);
+    public ResponseEntity<MasterDto> updateMasterPartially(@PathVariable int id, @RequestBody MasterUpdateDto dto) {
+        return ResponseEntity.ok(this.masterService.updateMasterPartially(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public MasterDto deleteMaster(@PathVariable int id) {
-        return this.masterService.deleteMaster(id);
+    public ResponseEntity<MasterDto> deleteMaster(@PathVariable int id) {
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(this.masterService.deleteMaster(id));
     }
 
     @PostMapping("/{id}/padawans/{padawanId}")
     public ResponseEntity<String> assignPadawan(@PathVariable int id, @PathVariable int padawanId) {
         this.masterService.assignPadawan(id, padawanId);
-        return ResponseEntity.ok("It was assigned succesfully");
+        return ResponseEntity.status(HttpStatus.CREATED).body("It was assigned succesfully");
     }
 
     @GetMapping("/{id}/padawans")
-    public List<PadawanDto> getOwnPadawans(@PathVariable int id) {
-        return this.masterService.getOwnPadawans(id);
+    public ResponseEntity<List<PadawanDto>> getOwnPadawans(@PathVariable int id) {
+        return ResponseEntity.ok(this.masterService.getOwnPadawans(id));
     }
 
     @GetMapping("/filter-by/{speciality}")
-    public List<MasterDto> filterBySpeciality(@PathVariable String speciality) {
-        return this.masterService.filterBySpeciality(speciality);
+    public ResponseEntity<List<MasterDto>> filterBySpeciality(@PathVariable String speciality) {
+        return ResponseEntity.ok(this.masterService.filterBySpeciality(speciality));
     }
 }

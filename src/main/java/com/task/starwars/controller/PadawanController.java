@@ -4,6 +4,8 @@ import com.task.starwars.dto.PadawanDto;
 import com.task.starwars.dto.PadawanUpdateDto;
 import com.task.starwars.service.MasterService;
 import com.task.starwars.service.PadawanService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,32 +25,32 @@ public class PadawanController {
     }
 
     @GetMapping("/{id}")
-    public PadawanDto getPadawanById(@PathVariable int id) {
-        return this.padawanService.getPadawanById(id);
+    public ResponseEntity<PadawanDto> getPadawanById(@PathVariable int id) {
+        return ResponseEntity.ok(this.padawanService.getPadawanById(id));
     }
 
     @PostMapping
-    public PadawanDto createPadawan(@RequestBody PadawanDto padawan) {
-        return this.padawanService.createPadawan(padawan);
+    public ResponseEntity<PadawanDto> createPadawan(@RequestBody PadawanDto padawan) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(this.padawanService.createPadawan(padawan));
     }
 
     @PutMapping("/{id}")
-    public PadawanDto updatePadawanEntirely(@PathVariable int id, @RequestBody PadawanUpdateDto padawan) {
-        return this.padawanService.updatePadawanEntirely(id, padawan);
+    public ResponseEntity<PadawanDto> updatePadawanEntirely(@PathVariable int id, @RequestBody PadawanUpdateDto padawan) {
+        return ResponseEntity.ok(this.padawanService.updatePadawanEntirely(id, padawan));
     }
 
     @PatchMapping("/{id}")
-    public PadawanDto updatePadawanPartially(@PathVariable int id, @RequestBody PadawanUpdateDto padawan) {
-        return this.padawanService.updatePadawanPartially(id, padawan);
+    public ResponseEntity<PadawanDto> updatePadawanPartially(@PathVariable int id, @RequestBody PadawanUpdateDto padawan) {
+        return ResponseEntity.ok(this.padawanService.updatePadawanPartially(id, padawan));
     }
 
     @DeleteMapping("/{id}")
-    public PadawanDto deletePadawan(@PathVariable int id) {
-        return this.padawanService.deletePadawan(id);
+    public ResponseEntity<PadawanDto> deletePadawan(@PathVariable int id) {
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(this.padawanService.deletePadawan(id));
     }
 
     @GetMapping("filter-by/{rank}")
-    public List<PadawanDto> filterByRank(@PathVariable String rank) {
-        return this.padawanService.filterByRank(rank);
+    public ResponseEntity<List<PadawanDto>> filterByRank(@PathVariable String rank) {
+        return ResponseEntity.ok(this.padawanService.filterByRank(rank));
     }
 }
