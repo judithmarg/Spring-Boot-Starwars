@@ -4,21 +4,20 @@ import com.task.starwars.dto.PadawanDto;
 import com.task.starwars.dto.PadawanUpdateDto;
 import com.task.starwars.entity.Padawan;
 import com.task.starwars.repository.PadawanInMemoryRepository;
+import com.task.starwars.repository.factory.JediRepoCharGenerator;
+import com.task.starwars.repository.factory.PadawanRepGenerator;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
 
 @Service
 public class PadawanService {
     private PadawanInMemoryRepository repository;
 
-    public PadawanService(PadawanInMemoryRepository repository) {
-        this.repository = repository;
+    public PadawanService() {
+        PadawanRepGenerator generator = new PadawanRepGenerator();
+        this.repository = (PadawanInMemoryRepository) generator.generateJediRepository();
     }
 
     private PadawanDto convertToDto(Padawan padawan) {

@@ -3,10 +3,10 @@ package com.task.starwars.repository.factory;
 import com.task.starwars.repository.JediRepository;
 import com.task.starwars.repository.MasterInMemoryRepository;
 
-public class MasterRepGenerator extends JediCharacterGenerator{
+public class MasterRepGenerator extends JediRepoCharGenerator {
 
     @Override
-    JediRepository generateJediRepository() {
+    public JediRepository generateJediRepository() {
         return new MasterInMemoryRepository();
     }
 }

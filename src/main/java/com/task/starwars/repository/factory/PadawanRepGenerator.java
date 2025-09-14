@@ -3,9 +3,9 @@ package com.task.starwars.repository.factory;
 import com.task.starwars.repository.JediRepository;
 import com.task.starwars.repository.PadawanInMemoryRepository;
 
-public class PadawanRepGenerator extends JediCharacterGenerator {
+public class PadawanRepGenerator extends JediRepoCharGenerator {
     @Override
-    JediRepository generateJediRepository() {
+    public JediRepository generateJediRepository() {
         return new PadawanInMemoryRepository();
     }
 }
