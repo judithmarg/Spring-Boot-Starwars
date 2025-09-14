@@ -1,12 +1,15 @@
 package com.task.starwars.repository;
 
 import com.task.starwars.entity.Master;
+import jakarta.annotation.PostConstruct;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+@Repository
 public class MasterInMemoryRepository implements JediRepository<Master> {
     private List<Master> masters = new LinkedList<>();
     private static MasterInMemoryRepository instance;
@@ -16,9 +19,20 @@ public class MasterInMemoryRepository implements JediRepository<Master> {
     public static MasterInMemoryRepository getInstance() {
         if(MasterInMemoryRepository.instance == null) {
             MasterInMemoryRepository.instance = new MasterInMemoryRepository();
+            MasterInMemoryRepository.instance.seed();
         }
         return MasterInMemoryRepository.instance;
     }
+
+    @PostConstruct
+    void seed() {
+        var c1 = new Master(1, "Yoda", 25, "magic");
+        var c2 = new Master(2, "Obi-Wan", 45, "lightsaber");
+        masters.addAll(List.of(c1, c2));
+        MasterInMemoryRepository.instance = this;
+    }
+
+
 
     @Override
     public List<Master> findAll() {
@@ -61,6 +75,14 @@ public class MasterInMemoryRepository implements JediRepository<Master> {
         Set<Integer> learners = m.getPadawans();
         learners.add(padawanID);
         m.setPadawans(learners);
+    }
+
+    @Override
+    public List<Master> findByAttribute(String attribute) {
+        return this.masters
+                .stream()
+                .filter(m -> m.getSpeciality().equalsIgnoreCase(attribute.trim()))
+                .toList();
     }
 
     public Set<Integer> getPadawans(int id) {

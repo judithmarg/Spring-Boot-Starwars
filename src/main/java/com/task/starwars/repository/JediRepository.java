@@ -11,4 +11,5 @@ public interface JediRepository<T extends Jedi> {
     T replace(int id, T jedi);
     T delete(int id);
     void assign(int toId, int id);
+    List<T> findByAttribute(String attribute);
 }

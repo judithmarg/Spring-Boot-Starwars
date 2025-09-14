@@ -93,4 +93,10 @@ public class PadawanService {
     public void assignMaster(int id, int masterId) {
         this.repository.assign(id, masterId);
     }
+
+    public List<PadawanDto> filterByRank(String rank) {
+        return this.repository.findByAttribute(rank)
+                .stream().map(this::convertToDto)
+                .toList();
+    }
 }

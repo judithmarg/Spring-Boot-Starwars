@@ -1,6 +1,7 @@
 package com.task.starwars.repository;
 
 import com.task.starwars.entity.Padawan;
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
@@ -10,13 +11,23 @@ public class PadawanInMemoryRepository implements JediRepository<Padawan>{
     private List<Padawan> padawans = new LinkedList<>();
     private static PadawanInMemoryRepository instance;
 
-    private PadawanInMemoryRepository() {}
+    private PadawanInMemoryRepository() { }
 
     public static PadawanInMemoryRepository getInstance() {
         if(PadawanInMemoryRepository.instance == null) {
             PadawanInMemoryRepository.instance = new PadawanInMemoryRepository();
+            PadawanInMemoryRepository.instance.seed(); //singleton con seed
         }
         return PadawanInMemoryRepository.instance;
+    }
+
+    @PostConstruct
+    void seed() {
+        instance = this;
+        var c1 = new Padawan(100, "Anakin", 17, "knight");
+        var c2 = new Padawan(101, "Rey", 5, "apprentice");
+        var c3 = new Padawan(102, "Ezra", 12, "knight");
+        List.of(c1, c2, c3).forEach(p -> padawans.add(p));
     }
 
     @Override
@@ -58,5 +69,13 @@ public class PadawanInMemoryRepository implements JediRepository<Padawan>{
     public void assign(int toId, int masterId) {
         Padawan padawanFound = findById(toId);
         padawanFound.setJediMaster(masterId);
+    }
+
+    @Override
+    public List<Padawan> findByAttribute(String attribute) {
+        return this.padawans
+                .stream()
+                .filter(p -> p.getRank().equalsIgnoreCase(attribute.trim()))
+                .toList();
     }
 }

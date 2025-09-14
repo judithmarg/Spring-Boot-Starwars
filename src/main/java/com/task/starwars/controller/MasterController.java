@@ -58,4 +58,9 @@ public class MasterController {
     public List<PadawanDto> getOwnPadawans(@PathVariable int id) {
         return this.masterService.getOwnPadawans(id);
     }
+
+    @GetMapping("/filter-by/{speciality}")
+    public List<MasterDto> filterBySpeciality(@PathVariable String speciality) {
+        return this.masterService.filterBySpeciality(speciality);
+    }
 }

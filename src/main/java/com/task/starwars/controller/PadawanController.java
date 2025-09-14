@@ -46,4 +46,9 @@ public class PadawanController {
     public PadawanDto deletePadawan(@PathVariable int id) {
         return this.padawanService.deletePadawan(id);
     }
+
+    @GetMapping("filter-by/{rank}")
+    public List<PadawanDto> filterByRank(@PathVariable String rank) {
+        return this.padawanService.filterByRank(rank);
+    }
 }

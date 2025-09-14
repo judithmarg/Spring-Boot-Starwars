@@ -15,10 +15,18 @@ import java.util.List;
 @Service
 public class MasterService {
     private MasterInMemoryRepository repository;
+    private static MasterService instance;
 
-    public MasterService() {
+    private MasterService() {
         JediRepoCharGenerator generator = new MasterRepGenerator();
         this.repository = (MasterInMemoryRepository) generator.generateJediRepository();
+    }
+
+    public static MasterService getInstance() {
+        if(MasterService.instance == null) {
+            MasterService.instance = new MasterService();
+        }
+        return MasterService.instance;
     }
 
     private MasterDto convertToDto(Master master) {
@@ -30,7 +38,7 @@ public class MasterService {
         );
     }
 
-    public Master convertToMaster(MasterDto masterDto) {
+    private Master convertToMaster(MasterDto masterDto) {
         return new Master(
                 masterDto.id(),
                 masterDto.name(),
@@ -87,17 +95,20 @@ public class MasterService {
     public void assignPadawan(int id, int padawanId) {
         this.repository.assign(id, padawanId);
         PadawanService padawanService= PadawanService.getInstance();
-        System.out.println("first: " + padawanService.getAllPadawans().toString());
         padawanService.assignMaster(padawanId, id);
-        System.out.println("second: " + padawanService.getAllPadawans().toString());
 
     }
     public List<PadawanDto> getOwnPadawans(int id) {
         PadawanService padawanService= PadawanService.getInstance();
-        System.out.println(padawanService.toString());
         return this.repository.getPadawans(id)
                 .stream()
                 .map(i -> padawanService.getPadawanById(i))
+                .toList();
+    }
+
+    public List<MasterDto> filterBySpeciality(String speciality) {
+        return this.repository.findByAttribute(speciality)
+                .stream().map(this::convertToDto)
                 .toList();
     }
 }
