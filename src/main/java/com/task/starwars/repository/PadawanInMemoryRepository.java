@@ -8,32 +8,40 @@ import java.util.*;
 
 @Repository
 public class PadawanInMemoryRepository implements JediRepository<Padawan>{
-    private Map<Integer, Padawan> padawans = new HashMap<>();
+    private List<Padawan> padawans = new LinkedList<>();
 
     @Override
     public List<Padawan> findAll() {
-        return new ArrayList<>(padawans.values());
+        return new ArrayList<>(this.padawans);
     }
 
     @Override
     public Padawan findById(int id) {
-        return this.padawans.get(id);
+        ArrayList<Padawan> padawanArrayList = new ArrayList<>(this.padawans);
+        return padawanArrayList
+                .stream()
+                .filter(padawan -> padawan.getId() == id)
+                .findAny()
+                .orElse(null);
     }
 
     @Override
     public Padawan save(Padawan jedi) {
-        this.padawans.put(jedi.getId(), jedi);
-        return jedi;
+        return this.padawans.add(jedi)? jedi : null;
     }
 
     @Override
     public Padawan replace(int id, Padawan jedi) {
-        this.padawans.replace(id, jedi);
-        return jedi;
+        Padawan p = findById(id);
+        int indexFound = this.padawans.indexOf(p);
+        this.padawans.set(indexFound, jedi);
+        return indexFound > -1? jedi: null;
     }
 
     @Override
     public Padawan delete(int id) {
-        return this.padawans.remove(id);
+        Padawan p = findById(id);
+        int indexFound = this.padawans.indexOf(p);
+        return this.padawans.remove(indexFound);
     }
 }
