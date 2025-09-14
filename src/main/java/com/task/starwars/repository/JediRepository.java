@@ -10,4 +10,5 @@ public interface JediRepository<T extends Jedi> {
     T save(T jedi);
     T replace(int id, T jedi);
     T delete(int id);
+    void assign(int toId, int id);
 }

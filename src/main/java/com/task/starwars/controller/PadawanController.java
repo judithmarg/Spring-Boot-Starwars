@@ -2,6 +2,7 @@ package com.task.starwars.controller;
 
 import com.task.starwars.dto.PadawanDto;
 import com.task.starwars.dto.PadawanUpdateDto;
+import com.task.starwars.service.MasterService;
 import com.task.starwars.service.PadawanService;
 import org.springframework.web.bind.annotation.*;
 

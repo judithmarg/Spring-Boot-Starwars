@@ -6,6 +6,6 @@ import com.task.starwars.repository.PadawanInMemoryRepository;
 public class PadawanRepGenerator extends JediRepoCharGenerator {
     @Override
     public JediRepository generateJediRepository() {
-        return new PadawanInMemoryRepository();
+        return PadawanInMemoryRepository.getInstance();
     }
 }

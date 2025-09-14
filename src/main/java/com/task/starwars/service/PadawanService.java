@@ -4,7 +4,6 @@ import com.task.starwars.dto.PadawanDto;
 import com.task.starwars.dto.PadawanUpdateDto;
 import com.task.starwars.entity.Padawan;
 import com.task.starwars.repository.PadawanInMemoryRepository;
-import com.task.starwars.repository.factory.JediRepoCharGenerator;
 import com.task.starwars.repository.factory.PadawanRepGenerator;
 import org.springframework.stereotype.Service;
 
@@ -14,10 +13,18 @@ import java.util.List;
 @Service
 public class PadawanService {
     private PadawanInMemoryRepository repository;
+    private static PadawanService instance;
 
-    public PadawanService() {
+    private PadawanService() {
         PadawanRepGenerator generator = new PadawanRepGenerator();
         this.repository = (PadawanInMemoryRepository) generator.generateJediRepository();
+    }
+
+    public static PadawanService getInstance() {
+        if(PadawanService.instance == null) {
+            PadawanService.instance = new PadawanService();
+        }
+        return PadawanService.instance;
     }
 
     private PadawanDto convertToDto(Padawan padawan) {
@@ -81,5 +88,9 @@ public class PadawanService {
 
     public PadawanDto deletePadawan(int id) {
         return convertToDto(this.repository.delete(id));
+    }
+
+    public void assignMaster(int id, int masterId) {
+        this.repository.assign(id, masterId);
     }
 }

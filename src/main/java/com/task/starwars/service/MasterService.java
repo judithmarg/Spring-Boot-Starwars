@@ -3,14 +3,10 @@ package com.task.starwars.service;
 import com.task.starwars.dto.MasterDto;
 import com.task.starwars.dto.MasterUpdateDto;
 import com.task.starwars.dto.PadawanDto;
-import com.task.starwars.dto.PadawanUpdateDto;
 import com.task.starwars.entity.Master;
-import com.task.starwars.entity.Padawan;
 import com.task.starwars.repository.MasterInMemoryRepository;
-import com.task.starwars.repository.PadawanInMemoryRepository;
 import com.task.starwars.repository.factory.JediRepoCharGenerator;
 import com.task.starwars.repository.factory.MasterRepGenerator;
-import com.task.starwars.repository.factory.PadawanRepGenerator;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -86,5 +82,22 @@ public class MasterService {
 
     public MasterDto deleteMaster(int id) {
         return convertToDto(this.repository.delete(id));
+    }
+
+    public void assignPadawan(int id, int padawanId) {
+        this.repository.assign(id, padawanId);
+        PadawanService padawanService= PadawanService.getInstance();
+        System.out.println("first: " + padawanService.getAllPadawans().toString());
+        padawanService.assignMaster(padawanId, id);
+        System.out.println("second: " + padawanService.getAllPadawans().toString());
+
+    }
+    public List<PadawanDto> getOwnPadawans(int id) {
+        PadawanService padawanService= PadawanService.getInstance();
+        System.out.println(padawanService.toString());
+        return this.repository.getPadawans(id)
+                .stream()
+                .map(i -> padawanService.getPadawanById(i))
+                .toList();
     }
 }

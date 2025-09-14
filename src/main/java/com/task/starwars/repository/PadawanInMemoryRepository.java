@@ -1,6 +1,5 @@
 package com.task.starwars.repository;
 
-import com.task.starwars.entity.Jedi;
 import com.task.starwars.entity.Padawan;
 import org.springframework.stereotype.Repository;
 
@@ -9,6 +8,16 @@ import java.util.*;
 @Repository
 public class PadawanInMemoryRepository implements JediRepository<Padawan>{
     private List<Padawan> padawans = new LinkedList<>();
+    private static PadawanInMemoryRepository instance;
+
+    private PadawanInMemoryRepository() {}
+
+    public static PadawanInMemoryRepository getInstance() {
+        if(PadawanInMemoryRepository.instance == null) {
+            PadawanInMemoryRepository.instance = new PadawanInMemoryRepository();
+        }
+        return PadawanInMemoryRepository.instance;
+    }
 
     @Override
     public List<Padawan> findAll() {
@@ -43,5 +52,11 @@ public class PadawanInMemoryRepository implements JediRepository<Padawan>{
         Padawan p = findById(id);
         int indexFound = this.padawans.indexOf(p);
         return this.padawans.remove(indexFound);
+    }
+
+    @Override
+    public void assign(int toId, int masterId) {
+        Padawan padawanFound = findById(toId);
+        padawanFound.setJediMaster(masterId);
     }
 }

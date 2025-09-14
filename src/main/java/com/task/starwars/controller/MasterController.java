@@ -2,7 +2,9 @@ package com.task.starwars.controller;
 
 import com.task.starwars.dto.MasterDto;
 import com.task.starwars.dto.MasterUpdateDto;
+import com.task.starwars.dto.PadawanDto;
 import com.task.starwars.service.MasterService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -44,5 +46,16 @@ public class MasterController {
     @DeleteMapping("/{id}")
     public MasterDto deleteMaster(@PathVariable int id) {
         return this.masterService.deleteMaster(id);
+    }
+
+    @PostMapping("/{id}/padawans/{padawanId}")
+    public ResponseEntity<String> assignPadawan(@PathVariable int id, @PathVariable int padawanId) {
+        this.masterService.assignPadawan(id, padawanId);
+        return ResponseEntity.ok("It was assigned succesfully");
+    }
+
+    @GetMapping("/{id}/padawans")
+    public List<PadawanDto> getOwnPadawans(@PathVariable int id) {
+        return this.masterService.getOwnPadawans(id);
     }
 }
