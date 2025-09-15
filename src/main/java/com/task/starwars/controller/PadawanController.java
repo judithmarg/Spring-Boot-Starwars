@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -79,7 +80,7 @@ public class PadawanController {
                             }
                     )
             )
-            @RequestBody PadawanDto padawan) {
+            @Valid @RequestBody PadawanDto padawan) {
         return ResponseEntity.status(HttpStatus.CREATED).body(this.padawanService.createPadawan(padawan));
     }
 
@@ -113,7 +114,7 @@ public class PadawanController {
                             }
                     )
             )
-            @RequestBody PadawanUpdateDto padawan) {
+            @Valid @RequestBody PadawanUpdateDto padawan) {
         return ResponseEntity.ok(this.padawanService.updatePadawanEntirely(id, padawan));
     }
 
@@ -150,7 +151,7 @@ public class PadawanController {
                             }
                     )
             )
-            @RequestBody PadawanUpdateDto padawan) {
+            @Valid @RequestBody PadawanUpdateDto padawan) {
         return ResponseEntity.ok(this.padawanService.updatePadawanPartially(id, padawan));
     }
 

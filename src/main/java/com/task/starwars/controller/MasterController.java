@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -77,7 +78,7 @@ public class MasterController {
                             }
                     )
             )
-            @RequestBody MasterDto Master) {
+            @Valid @RequestBody MasterDto Master) {
         return ResponseEntity.status(HttpStatus.CREATED).body(this.masterService.createMaster(Master));
     }
 
@@ -111,7 +112,7 @@ public class MasterController {
                             }
                     )
             )
-            @RequestBody MasterUpdateDto dto) {
+            @Valid @RequestBody MasterUpdateDto dto) {
         return ResponseEntity.ok(this.masterService.updateMasterEntirely(id, dto));
     }
 
@@ -148,7 +149,7 @@ public class MasterController {
                             }
                     )
             )
-            @RequestBody MasterUpdateDto dto) {
+            @Valid @RequestBody MasterUpdateDto dto) {
         return ResponseEntity.ok(this.masterService.updateMasterPartially(id, dto));
     }
 
